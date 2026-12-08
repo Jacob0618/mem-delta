@@ -1,0 +1,210 @@
+# Mem-Delta
+
+**Mem-Delta: Benchmarking Write-Time Memory in Long Conversations Where Retrieval Falls Short** (anonymous draft, ACL format)
+
+- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2026-12-07; 28 pages, main text on pages 1–8).
+- This repository holds the PDF only. The generator, the datasets and the run files will be released with the paper.
+
+English | [中文](#中文说明)
+
+## What changed in the 2026-12-07 version
+
+The previous version is dated 2026-12-01. This one follows up on three points raised in feedback on that draft:
+
+1. the introduction summarised earlier benchmarks incorrectly;
+2. a system might pick out the fact sentences by their vocabulary;
+3. the experiments did not separate *when* the state is organised from *what* is done with the stored statements.
+
+It adds one analysis of existing results and four experiments, all with the backbone and the scoring of the main results. Numbers are accuracy in %. Intervals are 95% intervals from a bootstrap that resamples worlds and then questions.
+
+### 1. Earlier benchmarks: corrected, and replaced by a measurement
+
+The previous draft said that earlier benchmarks write the dialogue first and then ask questions whose answers sit in one or two turns. This is wrong for LongMemEval, which starts from the question, splits its answer into evidence statements and builds a session around each one (Section 3.2 of that paper); 64.8% of its questions have evidence in two or more sessions. The statement is corrected in the abstract, the introduction, the related work and Section 3.1.
+
+The motivation now rests on a measurement (Introduction, Section 4.2, new Table 16): the accuracy of one RAG pipeline with about 3K tokens of context, by the number of sessions that hold the evidence of a question.
+
+| Sessions that hold the evidence | 1 | 2 | 3 | 4 or more | Questions that need 3 or more |
+|---|---|---|---|---|---|
+| LoCoMo | 90.6 | 75.8 | 73.1 | 59.3 | 8.2% |
+| LongMemEval-S | 90.3 | 77.6 | 43.9 | 21.2 | 14.8% |
+| Mem-Delta | 93.5 | 27.4 | 23.1 | 7.8 | 67.2% |
+
+The evidence of a Mem-Delta question lies in a median of four sessions. Spread is not the whole difference: with two evidence sessions, the retrieved chunks contain all the evidence for 86.8% of the LongMemEval-S questions and 9.7% of Mem-Delta's, because in 54 of these 62 questions one statement does not name the entity asked about.
+
+### 2. Can the fact sentences be found by their words?
+
+In the released worlds they can: no other sentence names an entity of the world. Two experiments measure what follows from this (Section 4.2; Tables 1, 3 and 17).
+
+**A name filter, read whole** (six worlds, 612 questions; no model at write time). Keep every user sentence that contains a name, a floor, an amount or a date, and give all of them to the reader in the order in which they were said.
+
+| | Accuracy | Tokens per question |
+|---|---|---|
+| Sentence index, top-150 | 52.1 | 3.5K |
+| Name filter, names recognised from the conversation alone | 77.6 | 7.8K |
+| Name filter, name list of the world | 79.7 | 6.4K |
+| Mem0, top-300 | 77.8 | 9.9K |
+| Full conversation in context | 78.6 | 495K |
+| Event log written by a model, read whole | 87.4 | 6.0K |
+| Event log replayed into a state | 96.2 | 2.8K |
+
+So finding the statements is not what limits the reader: a filter without a model does as well as the full conversation in context. Over the named sentences, the model calls at write time add two things. One is the order of the effective dates with the retracted statements removed: +7.7 points (interval 3.1 to 13.9), with order-sensitive questions going from 65.4 to 77.9 and retraction-sensitive questions from 51.0 to 78.3. The other is the replay into a state: +16.5 points (interval 8.2 to 23.6). The second backbone (DeepSeek-V4.1-Flash) reads the same named sentences at 71.7%.
+
+**Mention distractors** (worlds 4–6, 302 questions). A program adds about 620 user sentences per world that name the same people, teams and projects and report nothing: small talk, ideas that are explicitly not decisions, notes to self. Events, fact sentences, questions and gold answers stay the same.
+
+| System | Released | With mentions | Difference (95% interval) | Tokens per question |
+|---|---|---|---|---|
+| RAG, top-12 | 28.8 | 25.5 | −3.3 (−6.2 to −1.0) | 2.7K → 2.8K |
+| Sentence index, top-150 | 56.0 | 47.0 | −8.9 (−13.6 to −4.3) | 3.5K → 3.9K |
+| Name filter, read whole | 82.8 | 79.1 | −3.6 (−6.6 to −1.0) | 6.4K → 22.5K |
+| Fact index, top-100 | 57.9 | 56.0 | −2.0 (−6.0 to 2.0) | 2.4K → 2.4K |
+| Mem0, top-100 | 59.9 | 51.0 | −8.9 (−17.7 to 0.3) | 3.1K → 3.0K |
+| Event log, read whole | 88.4 | 86.8 | −1.7 (−4.6 to 1.7) | 6.0K → 11.8K |
+| Event log replayed into a state | 94.0 | 92.1 | −2.0 (−5.0 to 0.3) | 2.8K → 2.7K |
+
+In the released worlds 99.2% of the sentences that the name filter keeps are fact sentences; with the mentions, 30.6%. Retrieval over short items loses most. What is read whole loses two to four points and pays in length. The replayed state keeps its size.
+
+### 3. When is the state organised?
+
+The previous draft asked every question after the last session, so it could not tell a state that is kept up to date during the conversation from one that is built when the question arrives. Two experiments were added (Section 4.2, paragraph "When the replay runs"; Tables 3 and 18).
+
+**A state maintained during the conversation** (six worlds). After every session the new log entries are applied to the state. A back-dated report or a retraction restores the last snapshot before its date and replays the entries after it. The extraction and replay prompts are unchanged, and a call applies at most six entries. Final accuracy is 97.1%, against 96.2% for one replay of the final log (difference 0.8, interval −0.5 to 2.8). It takes 259 replay calls per conversation (232 to 303) instead of 52.
+
+**Questions inside the conversation** (worlds 4–6, 231 pairs of questions). The same question is asked before and after a session in which the user reports a change late, corrects a report or retracts one. For each such statement, up to three questions are taken whose gold answer changes because of it. The gold answer at a question point follows from what has been said so far: a change that is in effect but not yet reported does not count, and a false report that is not yet retracted does. Each system uses only what it had at that point.
+
+| System | Before | After | Both right |
+|---|---|---|---|
+| RAG, top-12 | 32.5 | 35.5 | 20.3 |
+| Sentence index, top-150 | 65.4 | 58.4 | 49.4 |
+| Recursive summary | 66.7 | 55.8 | 47.6 |
+| State overwritten in report order | 78.8 | 51.1 | 45.9 |
+| Event log, read whole | 95.7 | 96.5 | 94.4 |
+| Event-sourced state, replayed on demand | 94.4 | 93.5 | 90.9 |
+| Event-sourced state, maintained | 97.8 | 96.5 | 95.7 |
+| State table at the question point (check of the questions) | 100.0 | 100.0 | 100.0 |
+
+Memories that follow the order of the reports do not recover after a back-dated statement: the overwritten state loses 28 points and the recursive summary 11. Replay on demand makes no calls at write time and puts 33 replay calls on average (about 172 seconds in our run) before each answer. Maintaining the state takes 251 calls per conversation in these three worlds; replay on demand uses fewer calls in total when a conversation has fewer than about 8 question points.
+
+### What the new experiments do not show
+
+These points are also stated in "Limitations and Disclosures".
+
+- On the question pairs the whole event log does as well as the maintained state. The log is short at these points (3.9K tokens).
+- After the statement, the maintained state is 3.0 points above replay on demand, with an interval from −3.5 to 9.5. Replay on demand ranges from 88.6% to 98.7% over the three worlds.
+- The drop of Mem0 with mention distractors has an interval that reaches +0.3.
+- The distractor version covers three worlds, one density and seven systems. Its sentences come from 62 templates and are inserted by program.
+- The question pairs sit only where a late report, a correction or a retraction changes the answer, so they do not estimate accuracy at an arbitrary point of a conversation. Mem0 and the other library systems were not asked inside the conversation.
+
+### Other changes
+
+- The abstract, the list of findings in the Introduction and the Conclusion are rewritten around these results.
+- Table 1 (main results) has a new row for the name filter. Table 3 (write operations) has new rows for the name filter and the maintained state.
+- The comparison of the whole log and the replayed state by question type is now in the main text: multi-hop 70.4 → 99.1, aggregate 78.6 → 95.2, history 93.1 → 87.5.
+- "Replaying the log into a state at write time" now reads "replaying the log into a state"; when the replay runs is treated separately (point 3).
+- Section 3 describes the mention-distractor option and the rule for gold answers inside a conversation. Details are in Appendix B.
+- The Conclusion recommends that evaluations of extraction memories include baselines without a model (sentence index, name filter).
+- To stay within eight pages, the table of question types and the table of the large tier moved to the appendix, and several paragraphs were shortened.
+- Table numbers changed. Old → new: 1 → 4, 2 → 1, 3 → 2, 4 → 3, 5 → 13, 6–13 → 5–12, 14 and 15 unchanged, 16 → 19. Tables 16, 17 and 18 are new.
+
+---
+
+## 中文说明
+
+[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-07，28 页，正文在前 8 页）。本仓库目前只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+
+### 2026-12-07 版本补充了什么
+
+上一版是 2026-12-01。这一版针对上一版收到的三点意见：
+
+1. 引言对已有 benchmark 的概括不准确；
+2. 系统可能凭词汇就把事实句挑出来；
+3. 实验没有把"何时整理状态"和"对存下的陈述做什么操作"分开。
+
+新增一项对已有结果的分析和四个实验，都沿用主实验的 backbone 和评分方式。数字是准确率（%）。区间是 95% 区间，来自 bootstrap（先对世界重采样，再对题目重采样）。
+
+#### 1. 对已有 benchmark 的概括：已更正，并换成实测
+
+上一版写"已有 benchmark 先写对话再出题，答案在一两个 turn 里"。这对 LongMemEval 不成立：它先出题，把答案拆成 evidence statement，再围绕每条 statement 生成一个 session（原文 3.2 节）；它有 64.8% 的题，证据分布在 2 个以上 session。摘要、引言、相关工作和 3.1 节里的这个说法都已改正。
+
+现在的动机来自一项实测（引言、4.2 节、新增的 Table 16）：同一套 RAG（约 3K token 上下文）的准确率，按"证据分布在几个 session"分组。
+
+| 证据所在的 session 数 | 1 | 2 | 3 | 4 个以上 | 需要 3 个以上的题占比 |
+|---|---|---|---|---|---|
+| LoCoMo | 90.6 | 75.8 | 73.1 | 59.3 | 8.2% |
+| LongMemEval-S | 90.3 | 77.6 | 43.9 | 21.2 | 14.8% |
+| Mem-Delta | 93.5 | 27.4 | 23.1 | 7.8 | 67.2% |
+
+Mem-Delta 每题证据所在 session 数的中位数是 4。分散程度也不是全部差别：同样是证据在 2 个 session 的题，检索到的片段包含全部证据的比例在 LongMemEval-S 上是 86.8%，在 Mem-Delta 上是 9.7%，因为这 62 题里有 54 题的一条陈述不提被问的实体。
+
+#### 2. 事实句能不能凭词汇找出来？
+
+在已发布的世界里可以：除事实句外，没有别的句子提到世界里的实体。两个实验量化了由此带来的后果（4.2 节；Table 1、3、17）。
+
+**名单过滤后整份阅读**（6 个世界，612 题；写入时不用模型）。保留所有含名字、楼层、金额或日期的 user 句子，按说话顺序全部交给 reader。
+
+| | 准确率 | 每题 token |
+|---|---|---|
+| 句子级检索，top-150 | 52.1 | 3.5K |
+| 名单过滤，名单只从 conversation 里识别 | 77.6 | 7.8K |
+| 名单过滤，名单取自世界的词表 | 79.7 | 6.4K |
+| Mem0，top-300 | 77.8 | 9.9K |
+| 全文进上下文 | 78.6 | 495K |
+| 模型写的事件日志，整份阅读 | 87.4 | 6.0K |
+| 事件日志回放成状态 | 96.2 | 2.8K |
+
+所以"找到陈述"不是 reader 的瓶颈：不用模型的过滤就和全文进上下文一样高。在这些带名字的句子之上，写入时的模型调用多出两样东西。一是按生效日期排序并去掉被撤回的陈述：+7.7 分（区间 3.1 到 13.9），其中顺序敏感题从 65.4 升到 77.9，撤回敏感题从 51.0 升到 78.3。二是回放成状态：+16.5 分（区间 8.2 到 23.6）。第二个 backbone（DeepSeek-V4.1-Flash）读同样的句子是 71.7%。
+
+**干扰句版本**（世界 4–6，302 题）。用程序在每个世界加入约 620 句 user 的话，它们提到同一批人、团队和项目，但不报告任何变化：闲聊、明确说还没决定的想法、给自己的提醒。事件、事实句、题目和标准答案都不变。
+
+| 系统 | 原版 | 加干扰句 | 差值（95% 区间） | 每题 token |
+|---|---|---|---|---|
+| RAG，top-12 | 28.8 | 25.5 | −3.3（−6.2 到 −1.0） | 2.7K → 2.8K |
+| 句子级检索，top-150 | 56.0 | 47.0 | −8.9（−13.6 到 −4.3） | 3.5K → 3.9K |
+| 名单过滤，整份阅读 | 82.8 | 79.1 | −3.6（−6.6 到 −1.0） | 6.4K → 22.5K |
+| 事实索引，top-100 | 57.9 | 56.0 | −2.0（−6.0 到 2.0） | 2.4K → 2.4K |
+| Mem0，top-100 | 59.9 | 51.0 | −8.9（−17.7 到 0.3） | 3.1K → 3.0K |
+| 事件日志，整份阅读 | 88.4 | 86.8 | −1.7（−4.6 到 1.7） | 6.0K → 11.8K |
+| 事件日志回放成状态 | 94.0 | 92.1 | −2.0（−5.0 到 0.3） | 2.8K → 2.7K |
+
+在已发布的世界里，名单过滤留下的句子有 99.2% 是事实句；加入干扰句后是 30.6%。按短条目检索的系统掉得最多。整份阅读的掉 2 到 4 分，代价是上下文变长。回放出的状态大小不变。
+
+#### 3. 状态在什么时候整理？
+
+上一版所有题都在最后一个 session 之后问，所以分不出"在 conversation 过程中就维护好的状态"和"提问时才建的状态"。新增两个实验（4.2 节 "When the replay runs" 一段；Table 3、18）。
+
+**在 conversation 过程中维护状态**（6 个世界）。每个 session 之后把新的日志条目应用到状态上。遇到补报或撤回，就恢复其日期之前最近的快照，重放之后的条目。抽取和回放的 prompt 不变，每次调用最多应用 6 条。最终准确率 97.1%，对最终日志一次性回放是 96.2%（差 0.8，区间 −0.5 到 2.8）。每个 conversation 需要 259 次回放调用（232 到 303），一次性回放是 52 次。
+
+**在 conversation 中途提问**（世界 4–6，231 对题）。同一道题在某个 session 的前后各问一次，在这个 session 里 user 补报了一个变化、更正了一条报告或撤回了一条报告。每条这样的陈述最多取 3 道"标准答案因它而变"的题。提问点的标准答案只由截至当时说过的话决定：已生效但还没报告的变化不算，还没撤回的错误报告算。每个系统只能用它当时已有的东西。
+
+| 系统 | 之前 | 之后 | 两次都对 |
+|---|---|---|---|
+| RAG，top-12 | 32.5 | 35.5 | 20.3 |
+| 句子级检索，top-150 | 65.4 | 58.4 | 49.4 |
+| 递归摘要 | 66.7 | 55.8 | 47.6 |
+| 按讲述顺序覆盖的状态 | 78.8 | 51.1 | 45.9 |
+| 事件日志，整份阅读 | 95.7 | 96.5 | 94.4 |
+| 事件溯源的状态，提问时才回放 | 94.4 | 93.5 | 90.9 |
+| 事件溯源的状态，在线维护 | 97.8 | 96.5 | 95.7 |
+| 提问点的状态表（用来检查题目） | 100.0 | 100.0 | 100.0 |
+
+按讲述顺序维护的 memory 在补报之后恢复不过来：覆盖式状态掉 28 分，递归摘要掉 11 分。提问时才回放在写入时不需要调用，但每次作答前平均要 33 次回放调用（在我们的运行中约 172 秒）。在这三个世界里，在线维护每个 conversation 需要 251 次调用；一个 conversation 的提问点少于约 8 个时，提问时回放的总调用更少。
+
+#### 新实验没有说明的事
+
+这些也写在论文的 "Limitations and Disclosures" 里。
+
+- 在这些成对的题上，整份事件日志和在线维护的状态一样好。此时日志很短（3.9K token）。
+- 陈述之后的那次提问，在线维护比提问时回放高 3.0 分，区间 −3.5 到 9.5。提问时回放在三个世界上是 88.6% 到 98.7%。
+- Mem0 在干扰句版本上的下降，区间上端到 +0.3。
+- 干扰句版本只有 3 个世界、一种密度、7 个系统。句子来自 62 个模板，由程序插入。
+- 成对的题只出在补报、更正或撤回改变了答案的地方，不能代表 conversation 中任意时刻的准确率。Mem0 等通过自带库运行的系统没有在中途提问。
+
+#### 其他改动
+
+- 摘要、引言的发现列表和结论按上述结果重写。
+- Table 1（主结果）新增名单过滤一行。Table 3（写入时的操作）新增名单过滤和在线维护两行。
+- "整份日志"和"回放成状态"按题型的对比进了正文：多跳题 70.4 → 99.1，聚合题 78.6 → 95.2，历史题 93.1 → 87.5。
+- "replaying the log into a state at write time" 改为 "replaying the log into a state"；回放在何时进行另作讨论（见第 3 点）。
+- 第 3 节说明了干扰句选项，以及 conversation 中途提问时标准答案的规则。细节在附录 B。
+- 结论建议：评估抽取类 memory 时应带上不用模型的 baseline（句子级检索、名单过滤）。
+- 为了让正文留在 8 页内，题型统计表和大规模档的结果表移到了附录，部分段落做了压缩。
+- 表格编号有变化。旧 → 新：1 → 4，2 → 1，3 → 2，4 → 3，5 → 13，6–13 → 5–12，14 和 15 不变，16 → 19。Table 16、17、18 是新增的。
