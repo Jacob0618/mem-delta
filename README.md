@@ -2,7 +2,7 @@
 
 **Mem-Delta: Benchmarking Write-Time Memory in Long Conversations Where Retrieval Falls Short** (anonymous draft, ACL format)
 
-- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2026-12-13, third upload of that day; 27 pages, main text on pages 1–8).
+- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2026-12-14; 27 pages, main text on pages 1–8).
 - This repository holds the PDF only. The generator, the datasets and the run files will be released with the paper.
 
 English | [中文](#中文说明)
@@ -21,6 +21,7 @@ This revision changes the presentation only. No experiment was added and no numb
 - **Numbering.** Tables of the 2026-12-07 version → this version: 1 → 1, 2 → 16, 3 → 2, 4 → 3, 5–9 unchanged, 10 → 12, 11 unchanged, 12 → 13, 13 → 14, 14 → 15, 15 → 17, 16–19 → 18–21. Tables 4 and 10 are new. Figures: 1 → 6, 2 → 3c.
 - **Second upload.** Compared with the first upload of 2026-12-13: Figures 1 and 2 were redrawn, and Figure 1 no longer has data panels; Figures 3, 4 and 7 and panel c of Figure 5 are new; Section 4 no longer names research questions; what the superscript marks of the tables said now stands in Appendix A; the large-tier table moved from the main text to Appendix D; six sentences of Section 4 were shortened. Tables of the first upload → this version: 1–2 unchanged, 3 → 14, 4–14 → 3–13, 15–21 unchanged. Figures: 3 → 3c, 4 → 5a and 5b, 5 → 6.
 - **Third upload.** Compared with the second upload: the people in Figures 1 and 2 are drawn as cartoon heads and the systems as robot heads; Figure 2 is one connected drawing without numbered panels, and its caption no longer counts them; all figures and tables use a warmer palette. The text, the numbers and the numbering of tables and figures are the same.
+- **2026-12-14.** In Figure 2 the three kinds of memory are white cards with a coloured bar at the left. Nothing else changed.
 
 ## What changed in the 2026-12-07 version
 
@@ -122,7 +123,7 @@ These points are stated in Appendix A and shown in Tables 19 and 20.
 
 ## 中文说明
 
-[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-13，当天第三次上传；27 页，正文在前 8 页）。本仓库目前只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-14；27 页，正文在前 8 页）。本仓库目前只放 PDF；生成器、数据集和运行结果会随论文一起公开。
 
 ### 2026-12-13 版本改了什么
 
@@ -138,6 +139,7 @@ These points are stated in Appendix A and shown in Tables 19 and 20.
 - **编号。** 表格编号，2026-12-07 版 → 当前版：1 → 1，2 → 16，3 → 2，4 → 3，5–9 不变，10 → 12，11 不变，12 → 13，13 → 14，14 → 15，15 → 17，16–19 → 18–21。Table 4 和 Table 10 是新增的。图：1 → 6，2 → 3c。
 - **第二次上传。** 相对 2026-12-13 的第一次上传：Figure 1 和 Figure 2 重画，Figure 1 不再有数据小图；Figure 3、4、7 和 Figure 5 的 c 栏是新的；第 4 节不再列研究问题；表里上标记号说明的内容移到了附录 A；大规模档的表从正文移到附录 D；第 4 节有六句话改短了。表格编号，第一次上传 → 当前版：1–2 不变，3 → 14，4–14 → 3–13，15–21 不变。图：3 → 3c，4 → 5a 和 5b，5 → 6。
 - **第三次上传。** 相对第二次上传：Figure 1 和 Figure 2 里的人画成卡通头像，系统画成机器人头；Figure 2 改成一张连贯的图，不再分成带编号的几块，图注也不再按编号叙述；所有图和表换成偏暖的配色。正文、数字和图表编号都没有变。
+- **2026-12-14。** Figure 2 里三类 memory 改成白底卡片，左侧一条色条。其余不变。
 
 ### 2026-12-07 版本补充了什么
 
