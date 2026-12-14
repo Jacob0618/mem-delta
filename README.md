@@ -2,23 +2,24 @@
 
 **Mem-Delta: Benchmarking Write-Time Memory in Long Conversations Where Retrieval Falls Short** (anonymous draft, ACL format)
 
-- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2026-12-13; 27 pages, main text on pages 1–8).
+- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2026-12-13, second upload of that day; 27 pages, main text on pages 1–8).
 - This repository holds the PDF only. The generator, the datasets and the run files will be released with the paper.
 
 English | [中文](#中文说明)
 
 ## What changed in the 2026-12-13 version
 
-This revision changes the presentation only. No experiment was added and no number changed.
+This revision changes the presentation only. No experiment was added and no number changed. The PDF was uploaded twice on that day, and the last item lists what the second upload changed.
 
 - **Abstract and introduction.** Both now go from the background and recent work to two limitations of current benchmarks, then to the two matching design points of Mem-Delta and the results. The introduction poses the research question, carries an illustration (a shoebox of receipts against a bookkeeper's ledger) and ends with three contributions.
-- **Figures.** Figure 1 is new: one case from the benchmark with the answers of three systems, above two data panels. Figure 2 is new: an overview of the benchmark, from the simulator to the score, with the two clocks and their equations. Figure 3, accuracy against context size, moved into the main text. Figure 4 is new and plots two paired comparisons: worlds with and without mention distractors, and the same question before and after a back-dated statement. The excerpt of a conversation is now Figure 5 in Appendix B.
+- **Figures.** Figure 1 is new: three abridged dialogues, one each from LoCoMo, LongMemEval and Mem-Delta. In the Mem-Delta dialogue the same question is asked before and after a late report, and its gold answer changes; the answers of three systems stand below it. Figure 2 is new: an overview of the benchmark, from the simulator to the score, with the two clocks and their equations. Figure 3 is new and has three panels: the accuracy of one RAG pipeline on three benchmarks by the number of sessions that hold the evidence, the same split for systems on Mem-Delta, and accuracy against context size, which was Figure 2 of the 2026-12-07 version. Figure 4 is new: accuracy by question type as a heat map. Figure 5 is new and plots three paired comparisons: worlds with and without mention distractors, the same question before and after a back-dated statement, and the medium against the large tier. The excerpt of a conversation is now Figure 6 in Appendix B. Figure 7 in Appendix D is new: accuracy per world, and write cost against accuracy. All figures and tables share one palette.
 - **Task formulation.** Section 3.1 is new and states the task in four equations: the state as a replay in the order of the effective dates, the reports known at a question point, the gold answer, and the memory under test.
-- **Experiments.** Section 4 follows four research questions, and each paragraph opens with its finding. Numbers that stand in a table are no longer repeated in the text.
-- **Tables.** All tables share one style. Table 1 keeps 23 rows, and Table 5 in the appendix lists all 31. Table 2, on what a write step does with the user's statements, adds one operation per row and has a column for the order-sensitive questions. Table 11, accuracy by sensitivity label, is new.
+- **Experiments.** Section 4 has four parts: setup, main results, an ablation of the write step, and further analysis. Each paragraph opens with its finding. Numbers that stand in a table are no longer repeated in the text.
+- **Tables.** All tables share one style and carry no superscript marks. A paragraph in Appendix A, "Coverage of the tables", says which rows cover fewer worlds and which cells reuse a memory that the main backbone built. Table 1 keeps 23 rows, and Table 4 in the appendix lists all 31. Table 2 is the ablation of the write step: a row adds one operation to the row above it or takes the log away, and one column gives the order-sensitive questions. Table 10, accuracy by sensitivity label, is new. The large tier is Table 14 in Appendix D, and Figure 5c shows it against the medium tier.
 - **Terms.** The model that answers is now called the answer LLM; earlier versions said reader. A number after @ is the number of retrieved items, as in RAG@12.
 - **Limitations.** The paper has a short Limitations section and an Ethics Statement. The full list of caveats and disclosures is Appendix A, "Extended Limitations and Disclosures".
-- **Numbering.** Tables of the 2026-12-07 version → this version: 1 → 1, 2 → 16, 3 → 2, 4 → 4, 5–9 → 6–10, 10 → 13, 11 → 12, 12 → 14, 13 → 3, 14 → 15, 15 → 17, 16–19 → 18–21. Tables 5 and 11 are new. Figures: 1 → 5, 2 → 3.
+- **Numbering.** Tables of the 2026-12-07 version → this version: 1 → 1, 2 → 16, 3 → 2, 4 → 3, 5–9 unchanged, 10 → 12, 11 unchanged, 12 → 13, 13 → 14, 14 → 15, 15 → 17, 16–19 → 18–21. Tables 4 and 10 are new. Figures: 1 → 6, 2 → 3c.
+- **Second upload.** Compared with the first upload of 2026-12-13: Figures 1 and 2 were redrawn, and Figure 1 no longer has data panels; Figures 3, 4 and 7 and panel c of Figure 5 are new; Section 4 no longer names research questions; what the superscript marks of the tables said now stands in Appendix A; the large-tier table moved from the main text to Appendix D; six sentences of Section 4 were shortened. Tables of the first upload → this version: 1–2 unchanged, 3 → 14, 4–14 → 3–13, 15–21 unchanged. Figures: 3 → 3c, 4 → 5a and 5b, 5 → 6.
 
 ## What changed in the 2026-12-07 version
 
@@ -34,7 +35,7 @@ It added one analysis of existing results and four experiments, all with the bac
 
 The draft of 2026-12-01 said that earlier benchmarks write the dialogue first and then ask questions whose answers sit in one or two turns. This is wrong for LongMemEval, which starts from the question, splits its answer into evidence statements and builds a session around each one (Section 3.2 of that paper); 64.8% of its questions have evidence in two or more sessions. The statement is gone from the abstract, the introduction and Section 3, and the related work now describes how LongMemEval is built.
 
-The motivation now rests on a measurement (Introduction, Figure 1, Table 18): the accuracy of one RAG pipeline with about 3K tokens of context, by the number of sessions that hold the evidence of a question.
+The motivation now rests on a measurement (Introduction, Figure 3a, Table 18): the accuracy of one RAG pipeline with about 3K tokens of context, by the number of sessions that hold the evidence of a question.
 
 | Sessions that hold the evidence | 1 | 2 | 3 | 4 or more | Questions that need 3 or more |
 |---|---|---|---|---|---|
@@ -46,7 +47,7 @@ The evidence of a Mem-Delta question lies in a median of four sessions. Spread i
 
 ### 2. Can the fact sentences be found by their words?
 
-In the released worlds they can: no other sentence names an entity of the world. Two experiments measure what follows from this (Sections 4.2 and 4.4; Tables 1, 2 and 19; Figure 4a).
+In the released worlds they can: no other sentence names an entity of the world. Two experiments measure what follows from this (Sections 4.2 and 4.4; Tables 1, 2 and 19; Figure 5a).
 
 **A name filter, read whole** (six worlds, 612 questions; no model at write time). Keep every user sentence that contains a name, a floor, an amount or a date, and give all of them to the answer LLM in the order in which they were said.
 
@@ -78,7 +79,7 @@ In the released worlds 99.2% of the sentences that the name filter keeps are fac
 
 ### 3. When is the state organised?
 
-The draft of 2026-12-01 asked every question after the last session, so it could not tell a state that is kept up to date during the conversation from one that is built when the question arrives. Two experiments were added (Section 4.3; Tables 2 and 20; Figure 4b).
+The draft of 2026-12-01 asked every question after the last session, so it could not tell a state that is kept up to date during the conversation from one that is built when the question arrives. Two experiments were added (Section 4.3; Tables 2 and 20; Figure 5b).
 
 **A state maintained during the conversation** (six worlds). After every session the new log entries are applied to the state. A back-dated report or a retraction restores the last snapshot before its date and replays the entries after it. The extraction and replay prompts are unchanged, and a call applies at most six entries. Final accuracy is 97.1%, against 96.2% for one replay of the final log (difference 0.8, interval −0.5 to 2.8). It takes 259 replay calls per conversation instead of 52.
 
@@ -110,30 +111,31 @@ These points are stated in Appendix A and shown in Tables 19 and 20.
 ### Other changes of that version
 
 - Table 1 (main results) has a row for the name filter. Table 2 (write operations) has rows for the name filter and the maintained state.
-- The comparison of the whole log and the replayed state by question type is in the main text (Section 4.3), with the numbers in Table 7: multi-hop 70.4 → 99.1, aggregate 78.6 → 95.2, history 93.1 → 87.5.
+- The comparison of the whole log and the replayed state by question type is in the main text (Section 4.3), with the numbers in Table 6: multi-hop 70.4 → 99.1, aggregate 78.6 → 95.2, history 93.1 → 87.5.
 - "Replaying the log into a state at write time" now reads "replaying the log into a state"; when the replay runs is treated separately (point 3).
 - Section 3 describes the mention-distractor option and the rule for gold answers inside a conversation. Details are in Appendix B.
 - The Conclusion recommends that evaluations of extraction memories include baselines without a model.
-- Table numbers of the 2026-12-01 version → the current version: 1 → 4, 2 → 1, 3 → 16, 4 → 2, 5 → 3, 6–10 unchanged, 11 → 13, 12 → 12, 13 → 14, 14 → 15, 15 → 17, 16 → 21.
+- Table numbers of the 2026-12-01 version → the current version: 1 → 3, 2 → 1, 3 → 16, 4 → 2, 5 → 14, 6–10 → 5–9, 11 → 12, 12 → 11, 13 unchanged, 14 → 15, 15 → 17, 16 → 21.
 
 ---
 
 ## 中文说明
 
-[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-13，27 页，正文在前 8 页）。本仓库目前只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-13，当天第二次上传；27 页，正文在前 8 页）。本仓库目前只放 PDF；生成器、数据集和运行结果会随论文一起公开。
 
 ### 2026-12-13 版本改了什么
 
-这一版只改写法和版面。没有新增实验，所有数字不变。
+这一版只改写法和版面。没有新增实验，所有数字不变。当天上传了两次，最后一条列出第二次上传相对第一次的改动。
 
 - **摘要和引言。** 两处都按"背景、近期工作、现有 benchmark 的两条 limitation、Mem-Delta 对应的两点设计、结果"的顺序重写。引言把研究问题写成问句，加了一个类比（鞋盒里的收据和记账本），结尾是三条贡献。
-- **图。** Figure 1 是新的：benchmark 里的一个案例和三个系统的回答，下面是两张小数据图。Figure 2 是新的：benchmark 的总览，从模拟器到评分，以及两个时钟和对应的公式。Figure 3（准确率对上下文大小）移进了正文。Figure 4 是新的，画两组成对比较：有无干扰句的世界，以及同一道题在补报前后。conversation 节选现在是附录 B 的 Figure 5。
+- **图。** Figure 1 是新的：三段节选的对话，分别来自 LoCoMo、LongMemEval 和 Mem-Delta。Mem-Delta 那段里，同一个问题在一条迟到的报告前后各问一次，标准答案变了；下面是三个系统的回答。Figure 2 是新的：benchmark 的总览，从模拟器到评分，以及两个时钟和对应的公式。Figure 3 是新的，有三栏：同一套 RAG 在三个 benchmark 上按证据所在 session 数的准确率，各系统在 Mem-Delta 上的同一种划分，以及准确率对上下文大小（2026-12-07 版的 Figure 2）。Figure 4 是新的：按题型的准确率热力图。Figure 5 是新的，画三组成对比较：有无干扰句的世界、同一道题在补报前后、中等档对大规模档。conversation 节选现在是附录 B 的 Figure 6。附录 D 的 Figure 7 是新的：各世界的准确率，以及写入成本对准确率。所有图和表用同一套配色。
 - **任务形式化。** 新增 3.1 节，用四条公式写出任务：按生效日期回放得到的状态、提问点已知的陈述、标准答案、被测的 memory。
-- **实验。** 第 4 节按四个研究问题组织，每段以结论开头。表里有的数字不再在正文里重复。
-- **表。** 所有表统一样式。Table 1 保留 23 行，附录的 Table 5 列出全部 31 行。Table 2（写入时对用户陈述做什么）每行累加一个操作，并新增顺序敏感题一列。新增 Table 11（按敏感标记分的准确率）。
+- **实验。** 第 4 节分四部分：设置、主结果、写入步骤的消融、进一步分析。每段以结论开头。表里有的数字不再在正文里重复。
+- **表。** 所有表统一样式，不再带上标记号。附录 A 的 "Coverage of the tables" 一段说明哪些行覆盖的世界较少、哪些格子沿用主 backbone 建的 memory。Table 1 保留 23 行，附录的 Table 4 列出全部 31 行。Table 2 是写入步骤的消融：每行在上一行基础上加一个操作，或者去掉日志；另有顺序敏感题一列。新增 Table 10（按敏感标记分的准确率）。大规模档是附录 D 的 Table 14，正文用 Figure 5c 把它和中等档放在一起比。
 - **用词。** 负责作答的模型现在叫 answer LLM，之前的版本叫 reader。@ 后面的数字是检索条数，例如 RAG@12。
 - **Limitations。** 正文保留一小段 Limitations 和 Ethics Statement。完整的局限和披露在附录 A "Extended Limitations and Disclosures"。
-- **编号。** 表格编号，2026-12-07 版 → 当前版：1 → 1，2 → 16，3 → 2，4 → 4，5–9 → 6–10，10 → 13，11 → 12，12 → 14，13 → 3，14 → 15，15 → 17，16–19 → 18–21。Table 5 和 Table 11 是新增的。图：1 → 5，2 → 3。
+- **编号。** 表格编号，2026-12-07 版 → 当前版：1 → 1，2 → 16，3 → 2，4 → 3，5–9 不变，10 → 12，11 不变，12 → 13，13 → 14，14 → 15，15 → 17，16–19 → 18–21。Table 4 和 Table 10 是新增的。图：1 → 6，2 → 3c。
+- **第二次上传。** 相对 2026-12-13 的第一次上传：Figure 1 和 Figure 2 重画，Figure 1 不再有数据小图；Figure 3、4、7 和 Figure 5 的 c 栏是新的；第 4 节不再列研究问题；表里上标记号说明的内容移到了附录 A；大规模档的表从正文移到附录 D；第 4 节有六句话改短了。表格编号，第一次上传 → 当前版：1–2 不变，3 → 14，4–14 → 3–13，15–21 不变。图：3 → 3c，4 → 5a 和 5b，5 → 6。
 
 ### 2026-12-07 版本补充了什么
 
@@ -149,7 +151,7 @@ These points are stated in Appendix A and shown in Tables 19 and 20.
 
 2026-12-01 稿写"已有 benchmark 先写对话再出题，答案在一两个 turn 里"。这对 LongMemEval 不成立：它先出题，把答案拆成 evidence statement，再围绕每条 statement 生成一个 session（原文 3.2 节）；它有 64.8% 的题，证据分布在 2 个以上 session。摘要、引言和第 3 节已不再有这个说法，相关工作一节现在写的是 LongMemEval 的实际构造方式。
 
-现在的动机来自一项实测（引言、Figure 1、Table 18）：同一套 RAG（约 3K token 上下文）的准确率，按"证据分布在几个 session"分组。
+现在的动机来自一项实测（引言、Figure 3a、Table 18）：同一套 RAG（约 3K token 上下文）的准确率，按"证据分布在几个 session"分组。
 
 | 证据所在的 session 数 | 1 | 2 | 3 | 4 个以上 | 需要 3 个以上的题占比 |
 |---|---|---|---|---|---|
@@ -161,7 +163,7 @@ Mem-Delta 每题证据所在 session 数的中位数是 4。分散程度也不�
 
 #### 2. 事实句能不能凭词汇找出来？
 
-在已发布的世界里可以：除事实句外，没有别的句子提到世界里的实体。两个实验量化了由此带来的后果（4.2 和 4.4 节；Table 1、2、19；Figure 4a）。
+在已发布的世界里可以：除事实句外，没有别的句子提到世界里的实体。两个实验量化了由此带来的后果（4.2 和 4.4 节；Table 1、2、19；Figure 5a）。
 
 **名单过滤后整份阅读**（6 个世界，612 题；写入时不用模型）。保留所有含名字、楼层、金额或日期的 user 句子，按说话顺序全部交给 answer LLM。
 
@@ -193,7 +195,7 @@ Mem-Delta 每题证据所在 session 数的中位数是 4。分散程度也不�
 
 #### 3. 状态在什么时候整理？
 
-2026-12-01 稿所有题都在最后一个 session 之后问，所以分不出"在 conversation 过程中就维护好的状态"和"提问时才建的状态"。新增两个实验（4.3 节；Table 2、20；Figure 4b）。
+2026-12-01 稿所有题都在最后一个 session 之后问，所以分不出"在 conversation 过程中就维护好的状态"和"提问时才建的状态"。新增两个实验（4.3 节；Table 2、20；Figure 5b）。
 
 **在 conversation 过程中维护状态**（6 个世界）。每个 session 之后把新的日志条目应用到状态上。遇到补报或撤回，就恢复其日期之前最近的快照，重放之后的条目。抽取和回放的 prompt 不变，每次调用最多应用 6 条。最终准确率 97.1%，对最终日志一次性回放是 96.2%（差 0.8，区间 −0.5 到 2.8）。每个 conversation 需要 259 次回放调用，一次性回放是 52 次。
 
@@ -225,8 +227,8 @@ Mem-Delta 每题证据所在 session 数的中位数是 4。分散程度也不�
 #### 那一版的其他改动
 
 - Table 1（主结果）有名单过滤一行。Table 2（写入时的操作）有名单过滤和在线维护两行。
-- "整份日志"和"回放成状态"按题型的对比在正文 4.3 节，数字在 Table 7：多跳题 70.4 → 99.1，聚合题 78.6 → 95.2，历史题 93.1 → 87.5。
+- "整份日志"和"回放成状态"按题型的对比在正文 4.3 节，数字在 Table 6：多跳题 70.4 → 99.1，聚合题 78.6 → 95.2，历史题 93.1 → 87.5。
 - "replaying the log into a state at write time" 改为 "replaying the log into a state"；回放在何时进行另作讨论（见第 3 点）。
 - 第 3 节说明了干扰句选项，以及 conversation 中途提问时标准答案的规则。细节在附录 B。
 - 结论建议：评估抽取类 memory 时应带上不用模型的 baseline。
-- 表格编号，2026-12-01 版 → 当前版：1 → 4，2 → 1，3 → 16，4 → 2，5 → 3，6–10 不变，11 → 13，12 → 12，13 → 14，14 → 15，15 → 17，16 → 21。
+- 表格编号，2026-12-01 版 → 当前版：1 → 3，2 → 1，3 → 16，4 → 2，5 → 14，6–10 → 5–9，11 → 12，12 → 11，13 不变，14 → 15，15 → 17，16 → 21。
