@@ -2,14 +2,14 @@
 
 **Mem-Delta: Benchmarking Write-Time Memory in Long Conversations Where Retrieval Falls Short** (anonymous draft, ACL format)
 
-- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2026-12-13, second upload of that day; 27 pages, main text on pages 1–8).
+- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2026-12-13, third upload of that day; 27 pages, main text on pages 1–8).
 - This repository holds the PDF only. The generator, the datasets and the run files will be released with the paper.
 
 English | [中文](#中文说明)
 
 ## What changed in the 2026-12-13 version
 
-This revision changes the presentation only. No experiment was added and no number changed. The PDF was uploaded twice on that day, and the last item lists what the second upload changed.
+This revision changes the presentation only. No experiment was added and no number changed. The PDF was uploaded three times on that day, and the last two items list what the second and the third upload changed.
 
 - **Abstract and introduction.** Both now go from the background and recent work to two limitations of current benchmarks, then to the two matching design points of Mem-Delta and the results. The introduction poses the research question, carries an illustration (a shoebox of receipts against a bookkeeper's ledger) and ends with three contributions.
 - **Figures.** Figure 1 is new: three abridged dialogues, one each from LoCoMo, LongMemEval and Mem-Delta. In the Mem-Delta dialogue the same question is asked before and after a late report, and its gold answer changes; the answers of three systems stand below it. Figure 2 is new: an overview of the benchmark, from the simulator to the score, with the two clocks and their equations. Figure 3 is new and has three panels: the accuracy of one RAG pipeline on three benchmarks by the number of sessions that hold the evidence, the same split for systems on Mem-Delta, and accuracy against context size, which was Figure 2 of the 2026-12-07 version. Figure 4 is new: accuracy by question type as a heat map. Figure 5 is new and plots three paired comparisons: worlds with and without mention distractors, the same question before and after a back-dated statement, and the medium against the large tier. The excerpt of a conversation is now Figure 6 in Appendix B. Figure 7 in Appendix D is new: accuracy per world, and write cost against accuracy. All figures and tables share one palette.
@@ -20,6 +20,7 @@ This revision changes the presentation only. No experiment was added and no numb
 - **Limitations.** The paper has a short Limitations section and an Ethics Statement. The full list of caveats and disclosures is Appendix A, "Extended Limitations and Disclosures".
 - **Numbering.** Tables of the 2026-12-07 version → this version: 1 → 1, 2 → 16, 3 → 2, 4 → 3, 5–9 unchanged, 10 → 12, 11 unchanged, 12 → 13, 13 → 14, 14 → 15, 15 → 17, 16–19 → 18–21. Tables 4 and 10 are new. Figures: 1 → 6, 2 → 3c.
 - **Second upload.** Compared with the first upload of 2026-12-13: Figures 1 and 2 were redrawn, and Figure 1 no longer has data panels; Figures 3, 4 and 7 and panel c of Figure 5 are new; Section 4 no longer names research questions; what the superscript marks of the tables said now stands in Appendix A; the large-tier table moved from the main text to Appendix D; six sentences of Section 4 were shortened. Tables of the first upload → this version: 1–2 unchanged, 3 → 14, 4–14 → 3–13, 15–21 unchanged. Figures: 3 → 3c, 4 → 5a and 5b, 5 → 6.
+- **Third upload.** Compared with the second upload: the people in Figures 1 and 2 are drawn as cartoon heads and the systems as robot heads; Figure 2 is one connected drawing without numbered panels, and its caption no longer counts them; all figures and tables use a warmer palette. The text, the numbers and the numbering of tables and figures are the same.
 
 ## What changed in the 2026-12-07 version
 
@@ -121,11 +122,11 @@ These points are stated in Appendix A and shown in Tables 19 and 20.
 
 ## 中文说明
 
-[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-13，当天第二次上传；27 页，正文在前 8 页）。本仓库目前只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-13，当天第三次上传；27 页，正文在前 8 页）。本仓库目前只放 PDF；生成器、数据集和运行结果会随论文一起公开。
 
 ### 2026-12-13 版本改了什么
 
-这一版只改写法和版面。没有新增实验，所有数字不变。当天上传了两次，最后一条列出第二次上传相对第一次的改动。
+这一版只改写法和版面。没有新增实验，所有数字不变。当天上传了三次，最后两条分别列出第二次和第三次上传的改动。
 
 - **摘要和引言。** 两处都按"背景、近期工作、现有 benchmark 的两条 limitation、Mem-Delta 对应的两点设计、结果"的顺序重写。引言把研究问题写成问句，加了一个类比（鞋盒里的收据和记账本），结尾是三条贡献。
 - **图。** Figure 1 是新的：三段节选的对话，分别来自 LoCoMo、LongMemEval 和 Mem-Delta。Mem-Delta 那段里，同一个问题在一条迟到的报告前后各问一次，标准答案变了；下面是三个系统的回答。Figure 2 是新的：benchmark 的总览，从模拟器到评分，以及两个时钟和对应的公式。Figure 3 是新的，有三栏：同一套 RAG 在三个 benchmark 上按证据所在 session 数的准确率，各系统在 Mem-Delta 上的同一种划分，以及准确率对上下文大小（2026-12-07 版的 Figure 2）。Figure 4 是新的：按题型的准确率热力图。Figure 5 是新的，画三组成对比较：有无干扰句的世界、同一道题在补报前后、中等档对大规模档。conversation 节选现在是附录 B 的 Figure 6。附录 D 的 Figure 7 是新的：各世界的准确率，以及写入成本对准确率。所有图和表用同一套配色。
@@ -136,6 +137,7 @@ These points are stated in Appendix A and shown in Tables 19 and 20.
 - **Limitations。** 正文保留一小段 Limitations 和 Ethics Statement。完整的局限和披露在附录 A "Extended Limitations and Disclosures"。
 - **编号。** 表格编号，2026-12-07 版 → 当前版：1 → 1，2 → 16，3 → 2，4 → 3，5–9 不变，10 → 12，11 不变，12 → 13，13 → 14，14 → 15，15 → 17，16–19 → 18–21。Table 4 和 Table 10 是新增的。图：1 → 6，2 → 3c。
 - **第二次上传。** 相对 2026-12-13 的第一次上传：Figure 1 和 Figure 2 重画，Figure 1 不再有数据小图；Figure 3、4、7 和 Figure 5 的 c 栏是新的；第 4 节不再列研究问题；表里上标记号说明的内容移到了附录 A；大规模档的表从正文移到附录 D；第 4 节有六句话改短了。表格编号，第一次上传 → 当前版：1–2 不变，3 → 14，4–14 → 3–13，15–21 不变。图：3 → 3c，4 → 5a 和 5b，5 → 6。
+- **第三次上传。** 相对第二次上传：Figure 1 和 Figure 2 里的人画成卡通头像，系统画成机器人头；Figure 2 改成一张连贯的图，不再分成带编号的几块，图注也不再按编号叙述；所有图和表换成偏暖的配色。正文、数字和图表编号都没有变。
 
 ### 2026-12-07 版本补充了什么
 
