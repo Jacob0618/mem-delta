@@ -3,7 +3,8 @@
 **Mem-Delta: Benchmarking Write-Time Memory in Long Conversations Where Retrieval Falls Short** (anonymous draft, ACL format)
 
 - [`mem-delta.pdf`](mem-delta.pdf) is the current version (2026-12-25; 27 pages, main text on pages 1–8).
-- This repository holds the PDF only. The generator, the datasets and the run files will be released with the paper.
+- [`human_eval/`](human_eval/) holds a human check of 120 sampled questions that is still to be done: instructions for reviewers, the items in six batches and the answer sheets. Gold answers are not in it.
+- Apart from that the repository holds the PDF only. The generator, the datasets and the run files will be released with the paper.
 
 English | [中文](#中文说明)
 
@@ -131,7 +132,7 @@ These points are stated in Appendix A and shown in Tables 19 and 20.
 
 ## 中文说明
 
-[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-25；27 页，正文在前 8 页）。本仓库目前只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-25；27 页，正文在前 8 页）。[`human_eval/`](human_eval/) 里是一项还没有做的人工校验：给评审的说明、分成 6 批的 120 道题和答卷模板，不含标准答案。除此之外本仓库只放 PDF；生成器、数据集和运行结果会随论文一起公开。
 
 ### 2026-12-13 版本改了什么
 
