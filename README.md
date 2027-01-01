@@ -2,15 +2,26 @@
 
 **Mem-Delta: Benchmarking Write-Time Memory in Long Conversations Where Retrieval Falls Short** (anonymous draft, ACL format)
 
-- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2026-12-28; 27 pages, main text on pages 1–8).
+- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2027-01-01; 27 pages, main text on pages 1–8).
 - [`human_eval/`](human_eval/) holds a human check of 120 sampled questions that is still to be done: instructions for reviewers, the items in six batches and the answer sheets. Gold answers are not in it.
 - Apart from that the repository holds the PDF only. The generator, the datasets and the run files will be released with the paper.
 
 English | [中文](#中文说明)
 
+## What changed in the 2027-01-01 version
+
+This revision restyles the tables and redraws most data figures. No experiment was added and no number changed. Figures 1 and 2 are the same. The text is the same apart from captions, the numbers in cross-references and one word in Appendix D ("eleven systems", because Figure 8 gained a row).
+
+- **Tables.** The head has no fill and no vertical rules, and a short rule stands under every head that spans columns. Every accuracy stands on a tint that follows its value, and intervals are set in small grey type. Bold now marks the best system above the reference rows in every accuracy column; it used to mark the best system that reads at most 4K tokens. In Table 1 the bold numbers are therefore those of the name filter, of the full conversation and MemoryOS on recall, and of Mem0@300 on composition. Table 7 names its blocks, and Table 9 sets a change in bold when its interval excludes zero.
+- **Figure 3.** Panel (c) takes the full height of the figure. It no longer draws the step of the best other system and the gap to it; six further memory systems are grey dots.
+- **Figure 4.** It drew six systems as lines over the ten question types. It is now a dot plot with a row per question type and a last row for all questions, so the legend no longer carries the overall accuracy.
+- **Figure 5.** A bar has the hue of the family of its system, as named in the key above the panels. The light bar of a pair is the second condition, and the two conditions are written inside the last pair of bars. The change above a pair is bold when its interval excludes zero; it used to be coloured.
+- **Appendix D.** Figure 7 uses one hue per family and has a key. Figure 8 is one matrix: the question types, the sensitivity labels, which were lines, and all questions; it has eleven systems, with the overwritten state new in (a) and Observational Memory, Mem0@300 and the full conversation new in (b). Figure 9a stands in four blocks. Figure 10 is the report-order control alone. The four renderings of one world, which were its panel (c), are the new Figure 12. Figure 11 uses one hue per family. In Figure 13, which was Figure 12, every bar carries its value and the two backbones are named inside the first pair of bars.
+- **Numbering.** Figures of the 2026-12-28 version → this version: 1–9 and 11 unchanged, 10a and 10b → 10, 10c → 12, 12 → 13. The tables keep their numbers. The paper has 10 tables and 13 figures on 27 pages.
+
 ## What changed in the 2026-12-28 version
 
-This revision redraws the data figures and turns most tables of Appendix D into figures. No experiment was added and no number changed. Figures 1 and 2 are the same. Outside Appendix D the text is the same, apart from the captions of Figures 4 and 5 and the numbers in cross-references.
+This revision redraws the data figures and turns most tables of Appendix D into figures. No experiment was added and no number changed. Figures 1 and 2 are the same. Outside Appendix D the text is the same, apart from the captions of Figures 4 and 5 and the numbers in cross-references. Figure numbers in this section are those of the 2026-12-28 version; the section above maps them to the current PDF.
 
 - **One look for the data figures.** A panel has a pale ground, a dashed grid and a dark frame. A series is a thick line with its own marker shape and a band for the 95% interval, and its name or value is written at the end of the line in the same colour. A comparison of two conditions is a pair of bars, one solid and one hatched, with the change written above the pair.
 - **Figures 3 to 5.** Figure 3 keeps its content. Figure 4 was a heat map and now draws six systems as lines over the ten question types; the heat map is Figure 8a in the appendix. Figure 5 keeps its three comparisons and draws each as pairs of bars, where it had interval plots.
@@ -32,7 +43,7 @@ This revision redraws the data figures and turns most tables of Appendix D into 
 
 ## What changed in the 2026-12-13 version
 
-This revision changes the presentation only. No experiment was added and no number changed. The PDF was uploaded three times on that day, and the last two items list what the second and the third upload changed. Table and figure numbers in this section are those of the versions from 2026-12-13 to 2026-12-25; the section above maps them to the current PDF.
+This revision changes the presentation only. No experiment was added and no number changed. The PDF was uploaded three times on that day, and the last two items list what the second and the third upload changed. Table and figure numbers in this section are those of the versions from 2026-12-13 to 2026-12-25; the two sections above map them to the current PDF.
 
 - **Abstract and introduction.** Both now go from the background and recent work to two limitations of current benchmarks, then to the two matching design points of Mem-Delta and the results. The introduction poses the research question, carries an illustration (a shoebox of receipts against a bookkeeper's ledger) and ends with three contributions.
 - **Figures.** Figure 1 is new: three abridged dialogues, one each from LoCoMo, LongMemEval and Mem-Delta. In the Mem-Delta dialogue the same question is asked before and after a late report, and its gold answer changes; the answers of three systems stand below it. Figure 2 is new: an overview of the benchmark, from the simulator to the score, with the two clocks and their equations. Figure 3 is new and has three panels: the accuracy of one RAG pipeline on three benchmarks by the number of sessions that hold the evidence, the same split for systems on Mem-Delta, and accuracy against context size, which was Figure 2 of the 2026-12-07 version. Figure 4 is new: accuracy by question type as a heat map. Figure 5 is new and plots three paired comparisons: worlds with and without mention distractors, the same question before and after a back-dated statement, and the medium against the large tier. The excerpt of a conversation is now Figure 6 in Appendix B. Figure 7 in Appendix D is new: accuracy per world, and write cost against accuracy. All figures and tables share one palette.
@@ -148,17 +159,28 @@ These points are stated in Appendix A and shown in Tables 9 and 10.
 - "Replaying the log into a state at write time" now reads "replaying the log into a state"; when the replay runs is treated separately (point 3).
 - Section 3 describes the mention-distractor option and the rule for gold answers inside a conversation. Details are in Appendix B.
 - The Conclusion recommends that evaluations of extraction memories include baselines without a model.
-- Tables of the 2026-12-01 version → the current version: 1 → Table 3, 2 → Table 1, 3 → Figure 12a, 4 → Table 2, 5 → Table 6, 6 → Figure 7, 7 → Figure 8a, 8 → Figure 9a, 9 → Table 5, 10 → Figure 9b, 11 → Figure 11, 12 → Figures 10a and 10b, 13 → Figure 10c, 14 → Table 7, 15 → Figures 12c and 12d, 16 → Figure 12b.
+- Tables of the 2026-12-01 version → the current version: 1 → Table 3, 2 → Table 1, 3 → Figure 13a, 4 → Table 2, 5 → Table 6, 6 → Figure 7, 7 → Figure 8a, 8 → Figure 9a, 9 → Table 5, 10 → Figure 9b, 11 → Figure 11, 12 → Figure 10, 13 → Figure 12, 14 → Table 7, 15 → Figures 13c and 13d, 16 → Figure 13b.
 
 ---
 
 ## 中文说明
 
-[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2026-12-28；27 页，正文在前 8 页）。[`human_eval/`](human_eval/) 里是一项还没有做的人工校验：给评审的说明、分成 6 批的 120 道题和答卷模板，不含标准答案。除此之外本仓库只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2027-01-01；27 页，正文在前 8 页）。[`human_eval/`](human_eval/) 里是一项还没有做的人工校验：给评审的说明、分成 6 批的 120 道题和答卷模板，不含标准答案。除此之外本仓库只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+
+### 2027-01-01 版本改了什么
+
+这一版重做了表格的样式，并重画了大部分数据图。没有新增实验，所有数字不变。Figure 1 和 Figure 2 没有改。正文只动了图注、交叉引用里的编号，以及附录 D 里的一个词（"ten systems" 改为 "eleven systems"，因为 Figure 8 多了一行）。
+
+- **表格。** 表头不再铺底色，也没有竖线；跨列的表头下面有一条短线。每个准确率的格子按数值上底色，区间用小号灰字。加粗的含义改了：现在是"参照行以上每一列最好的系统"，原来是"读入不超过 4K token 的系统里最好的"。所以 Table 1 里加粗的是名单过滤、recall 一列的完整 conversation 和 MemoryOS，以及 composition 一列的 Mem0@300。Table 7 的每一块有了名称；Table 9 的变化量在区间不含零时加粗。
+- **Figure 3。** (c) 占满整张图的高度，不再画"其他系统在同样上下文长度内的最好成绩"那条阶梯线和它与 State 的差距；另外六个 memory 系统画成灰点。
+- **Figure 4。** 原来把六个系统画成十个题型上的折线；现在是点图，一行一个题型，最后一行是全部题目，所以图例里不再带总准确率。
+- **Figure 5。** 柱子的颜色是系统所属的家族，图上方有图例。每一对里浅色的那根是第二种条件，两种条件的名称直接写在最后一对柱子里。柱子上方的变化量在区间不含零时加粗，原来是着色。
+- **附录 D。** Figure 7 按家族着色并带图例。Figure 8 合成一张矩阵：题型、敏感标记（原来是折线）和全部题目；系统有 11 个，(a) 新增"覆盖式状态"，(b) 新增 Observational Memory、Mem0@300 和完整 conversation。Figure 9a 分成四块。Figure 10 只留"报告顺序"的对照；原来它的 (c)（同一个世界的四种写法）单独成为新的 Figure 12。Figure 11 按家族着色。原来的 Figure 12 现在是 Figure 13，每根柱子上都标了数值，两个 backbone 的名称写在第一对柱子里。
+- **编号。** 图的编号，2026-12-28 版 → 当前版：1–9 和 11 不变，10a 和 10b → 10，10c → 12，12 → 13。表的编号不变。全文现在有 10 张表和 13 张图，仍是 27 页。
 
 ### 2026-12-28 版本改了什么
 
-这一版重画了数据图，并把附录 D 的大部分表改成了图。没有新增实验，所有数字不变。Figure 1 和 Figure 2 没有改。附录 D 之外的文字也没有改，只有 Figure 4、Figure 5 的图注和交叉引用里的编号变了。
+这一版重画了数据图，并把附录 D 的大部分表改成了图。没有新增实验，所有数字不变。Figure 1 和 Figure 2 没有改。附录 D 之外的文字也没有改，只有 Figure 4、Figure 5 的图注和交叉引用里的编号变了。本节里图的编号是 2026-12-28 版的编号，与当前 PDF 的对应见上一节。
 
 - **数据图统一画法。** 面板是浅色底、虚线网格、深色边框。每个系列是一条粗线，有自己的标记形状和 95% 区间带，名称或数值写在线的末端，颜色与线相同。两种条件的对比画成一对柱子，一实一斜纹，变化量写在这对柱子上方。
 - **Figure 3 到 Figure 5。** Figure 3 内容不变。Figure 4 原来是热力图，现在把六个系统画成十个题型上的折线；热力图移到附录，是 Figure 8a。Figure 5 仍是三组对比，原来画的是区间，现在画成对的柱子。
@@ -180,7 +202,7 @@ These points are stated in Appendix A and shown in Tables 9 and 10.
 
 ### 2026-12-13 版本改了什么
 
-这一版只改写法和版面。没有新增实验，所有数字不变。当天上传了三次，最后两条分别列出第二次和第三次上传的改动。本节里的图表编号是 2026-12-13 到 2026-12-25 各版的编号；它们在当前 PDF 里的位置见上一节。
+这一版只改写法和版面。没有新增实验，所有数字不变。当天上传了三次，最后两条分别列出第二次和第三次上传的改动。本节里的图表编号是 2026-12-13 到 2026-12-25 各版的编号；它们在当前 PDF 里的位置见上面两节。
 
 - **摘要和引言。** 两处都按"背景、近期工作、现有 benchmark 的两条 limitation、Mem-Delta 对应的两点设计、结果"的顺序重写。引言把研究问题写成问句，加了一个类比（鞋盒里的收据和记账本），结尾是三条贡献。
 - **图。** Figure 1 是新的：三段节选的对话，分别来自 LoCoMo、LongMemEval 和 Mem-Delta。Mem-Delta 那段里，同一个问题在一条迟到的报告前后各问一次，标准答案变了；下面是三个系统的回答。Figure 2 是新的：benchmark 的总览，从模拟器到评分，以及两个时钟和对应的公式。Figure 3 是新的，有三栏：同一套 RAG 在三个 benchmark 上按证据所在 session 数的准确率，各系统在 Mem-Delta 上的同一种划分，以及准确率对上下文大小（2026-12-07 版的 Figure 2）。Figure 4 是新的：按题型的准确率热力图。Figure 5 是新的，画三组成对比较：有无干扰句的世界、同一道题在补报前后、中等档对大规模档。conversation 节选现在是附录 B 的 Figure 6。附录 D 的 Figure 7 是新的：各世界的准确率，以及写入成本对准确率。所有图和表用同一套配色。
@@ -296,4 +318,4 @@ Mem-Delta 每题证据所在 session 数的中位数是 4。分散程度也不�
 - "replaying the log into a state at write time" 改为 "replaying the log into a state"；回放在何时进行另作讨论（见第 3 点）。
 - 第 3 节说明了干扰句选项，以及 conversation 中途提问时标准答案的规则。细节在附录 B。
 - 结论建议：评估抽取类 memory 时应带上不用模型的 baseline。
-- 2026-12-01 版的表 → 当前版：1 → Table 3，2 → Table 1，3 → Figure 12a，4 → Table 2，5 → Table 6，6 → Figure 7，7 → Figure 8a，8 → Figure 9a，9 → Table 5，10 → Figure 9b，11 → Figure 11，12 → Figure 10a 和 10b，13 → Figure 10c，14 → Table 7，15 → Figure 12c 和 12d，16 → Figure 12b。
+- 2026-12-01 版的表 → 当前版：1 → Table 3，2 → Table 1，3 → Figure 13a，4 → Table 2，5 → Table 6，6 → Figure 7，7 → Figure 8a，8 → Figure 9a，9 → Table 5，10 → Figure 9b，11 → Figure 11，12 → Figure 10，13 → Figure 12，14 → Table 7，15 → Figure 13c 和 13d，16 → Figure 13b。
