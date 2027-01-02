@@ -2,11 +2,21 @@
 
 **Mem-Delta: Benchmarking Write-Time Memory in Long Conversations Where Retrieval Falls Short** (anonymous draft, ACL format)
 
-- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2027-01-01; 27 pages, main text on pages 1–8).
+- [`mem-delta.pdf`](mem-delta.pdf) is the current version (2027-01-02; 27 pages, main text on pages 1–8).
+- [`mem-delta-warm.pdf`](mem-delta-warm.pdf) is the same version with the figures in a second set of hues; one of the two sets will be kept. [`compare_20270102/`](compare_20270102/) holds four images that set the two side by side.
 - [`human_eval/`](human_eval/) holds a human check of 120 sampled questions that is still to be done: instructions for reviewers, the items in six batches and the answer sheets. Gold answers are not in it.
-- Apart from that the repository holds the PDF only. The generator, the datasets and the run files will be released with the paper.
+- Apart from that the repository holds the PDFs only. The generator, the datasets and the run files will be released with the paper.
 
 English | [中文](#中文说明)
+
+## What changed in the 2027-01-02 version
+
+This revision changes colours and the first column of two tables. No experiment was added and no number changed. The text, the page breaks, the sizes of the figures and the numbering are the same. The paper comes in two files that differ only in the hues of the figures.
+
+- **Tables.** The tint under an accuracy is blue; it was green. Bold still marks the best system above the reference rows. Tables 1 and 4 name the family of a system in a tinted first column, in bold at mid-height of its rows, and a thin rule without white space parts the families; the name used to stand in italics in the first row of its family. The event-sourced memory is named in bold. The last column of both tables has the head "Second" over "All".
+- **Figure 8.** The matrix wears the blue of the tables.
+- **Two sets of hues.** `mem-delta.pdf` keeps the hues of the last version: the event log and the state made from it in teal, write-time memory with generic prompts in plum, Observational Memory in ochre. In `mem-delta-warm.pdf` the event log and its state are crimson, and where both are lines the log is dashed with open marks. The generic prompts are bronze, Observational Memory is mint in Figures 3c and 4, every system of Figure 12 takes the hue of its family, and the correct answers of Figure 9b are blue. Figures 1 and 2 follow: the picture, the bubble and the bar of the event-sourced memory are crimson, those of the recursive summary bronze. Nothing else differs between the two files.
+- **Comparison images** in `compare_20270102/`, with titles in Chinese. `compare_table1.png`: Table 1 as it was, as it is, and three other ways of drawing it (white space between the families, vertical rules, the best cell on rose). `compare_hue_main_figures.png`: Figures 3, 5 and 4 in the two sets of hues. `compare_hue_fig2.png`: the lower half of Figure 2 in both. `page7_teal_vs_warm.png`: page 7 of the two files side by side.
 
 ## What changed in the 2027-01-01 version
 
@@ -167,7 +177,16 @@ These points are stated in Appendix A and shown in Tables 9 and 10.
 
 ## 中文说明
 
-[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2027-01-01；27 页，正文在前 8 页）。[`human_eval/`](human_eval/) 里是一项还没有做的人工校验：给评审的说明、分成 6 批的 120 道题和答卷模板，不含标准答案。除此之外本仓库只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2027-01-02；27 页，正文在前 8 页）。[`mem-delta-warm.pdf`](mem-delta-warm.pdf) 是同一版本，图换了另一套颜色，两套里最后留一套；[`compare_20270102/`](compare_20270102/) 里有四张把两套并排放的对比图。[`human_eval/`](human_eval/) 里是一项还没有做的人工校验：给评审的说明、分成 6 批的 120 道题和答卷模板，不含标准答案。除此之外本仓库只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+
+### 2027-01-02 版本改了什么
+
+这一版只改了颜色和两张表的第一列。没有新增实验，所有数字不变；正文、分页、各图尺寸和编号都不变。论文有两个文件，只有图的颜色不同。
+
+- **表格。** 准确率格子的底色从绿色改成蓝色。加粗的含义不变，仍是参照行以上每一列最好的系统。Table 1 和 Table 4 的第一列改成浅色色块，系统所属的家族名加粗、在本组各行的中间，家族之间只隔一条细线、不留白；原来家族名是斜体，只写在本组第一行。event-sourced memory 的名字加粗。两张表最后一列的表头是 "Second" 下面再写 "All"。
+- **Figure 8。** 矩阵换成和表格一样的蓝色。
+- **两套颜色。** `mem-delta.pdf` 沿用上一版的颜色：事件日志和由它得到的状态是青绿色，通用提示词的写入式 memory 是梅紫色，Observational Memory 是赭色。`mem-delta-warm.pdf` 里事件日志和状态是深红色，两者都是线的地方，日志用虚线加空心点；通用提示词一族是青铜金；Observational Memory 在 Figure 3c 和 Figure 4 里是薄荷色；Figure 12 里每个系统用所属家族的颜色；Figure 9b 的 "correct" 是蓝色。Figure 1 和 Figure 2 跟着改：event-sourced memory 的小图、气泡和得分条是深红色，递归摘要的是青铜金。两个文件除此之外完全相同。
+- **对比图**在 `compare_20270102/`。`compare_table1.png`：Table 1 原来的样子、现在的样子，以及另外三种画法（家族之间留白、竖线分栏、最好的一格标玫红）。`compare_hue_main_figures.png`：Figure 3、5、4 的两套颜色。`compare_hue_fig2.png`：Figure 2 下半部分的两套颜色。`page7_teal_vs_warm.png`：两个文件的第 7 页并排。
 
 ### 2027-01-01 版本改了什么
 
