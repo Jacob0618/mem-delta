@@ -10,14 +10,16 @@ English | [中文](#中文说明)
 
 ## What changed in the 2027-01-01 version
 
-This revision restyles the tables and redraws most data figures. No experiment was added and no number changed. Figures 1 and 2 are the same. The text is the same apart from captions, the numbers in cross-references and one word in Appendix D ("eleven systems", because Figure 8 gained a row).
+This revision restyles the tables and redraws the data figures. No experiment was added and no number changed. Figures 1 and 2 are the same. The text is the same apart from captions, the numbers in cross-references and one word in Appendix D ("eleven systems", because Figure 8 gained a row). The PDF was uploaded twice on that day; the last item says what the second upload changed.
 
-- **Tables.** The head has no fill and no vertical rules, and a short rule stands under every head that spans columns. Every accuracy stands on a tint that follows its value, and intervals are set in small grey type. Bold now marks the best system above the reference rows in every accuracy column; it used to mark the best system that reads at most 4K tokens. In Table 1 the bold numbers are therefore those of the name filter, of the full conversation and MemoryOS on recall, and of Mem0@300 on composition. Table 7 names its blocks, and Table 9 sets a change in bold when its interval excludes zero.
-- **Figure 3.** Panel (c) takes the full height of the figure. It no longer draws the step of the best other system and the gap to it; six further memory systems are grey dots.
-- **Figure 4.** It drew six systems as lines over the ten question types. It is now a dot plot with a row per question type and a last row for all questions, so the legend no longer carries the overall accuracy.
+- **Tables.** The head has no fill and no vertical rules, and a short rule stands under every head that spans columns. Every accuracy stands on a tint that follows its value, and intervals are set in small grey type. Bold now marks the best system above the reference rows in every accuracy column; it used to mark the best system that reads at most 4K tokens. In Table 1 the bold numbers are therefore those of the name filter, of the full conversation and MemoryOS on recall, and of Mem0@300 on composition. Table 7 names its blocks, and Table 9 sets a change in bold when its interval excludes zero. Table 3 has a row for each group of question types and writes its heads out. Table 5 sets the three accuracies side by side, the share of "unknown" answers apart, and its rows in three blocks.
+- **One look for the data figures.** A panel is white with a thin frame and a light grid. A bar is outlined in a deep tone of its own hue, keys have no frame, and the type is the sans face of Figures 1 and 2.
+- **Figure 3.** In panel (a) the line of Mem-Delta is blue, the colour of the RAG pipeline in the other two panels, so coral stands for Mem0 only. Panel (c) takes the full height of the figure. It no longer draws the step of the best other system and the gap to it; six further memory systems are grey dots.
+- **Figure 4.** It drew six systems as lines over the ten question types. It is now grouped bars in two rows, with a last panel for all questions; the five baselines are soft tints and the event-sourced memory its full tone. The legend no longer carries the overall accuracy.
 - **Figure 5.** A bar has the hue of the family of its system, as named in the key above the panels. The light bar of a pair is the second condition, and the two conditions are written inside the last pair of bars. The change above a pair is bold when its interval excludes zero; it used to be coloured.
-- **Appendix D.** Figure 7 uses one hue per family and has a key. Figure 8 is one matrix: the question types, the sensitivity labels, which were lines, and all questions; it has eleven systems, with the overwritten state new in (a) and Observational Memory, Mem0@300 and the full conversation new in (b). Figure 9a stands in four blocks. Figure 10 is the report-order control alone. The four renderings of one world, which were its panel (c), are the new Figure 12. Figure 11 uses one hue per family. In Figure 13, which was Figure 12, every bar carries its value and the two backbones are named inside the first pair of bars.
+- **Appendix D.** Figure 7 uses one hue per family and has a key. Figure 8 is one matrix: the question types, the sensitivity labels, which were lines, and all questions; it has eleven systems, with the overwritten state new in (a) and Observational Memory, Mem0@300 and the full conversation new in (b). Figure 9a stands in four blocks with a key for its two kinds of dot, and Figure 9b uses the short names of 9a. Figure 10 is the report-order control alone, and its key has a row per condition. The four renderings of one world, which were its panel (c), are the new Figure 12: points with intervals, one slot per system. Figure 11 uses one hue per family and draws the cost per system as points. Figure 13, which was Figure 12, has one key with a row per backbone; panels (a) and (b) carry the values.
 - **Numbering.** Figures of the 2026-12-28 version → this version: 1–9 and 11 unchanged, 10a and 10b → 10, 10c → 12, 12 → 13. The tables keep their numbers. The paper has 10 tables and 13 figures on 27 pages.
+- **Second upload.** Compared with the first upload of 2027-01-01: the look of the data figures described above (the first upload had tinted panels with a dark frame, bars with a dark outline, keys in a frame and Times); Figure 4 as grouped bars (a dot plot with a row per question type); the blue line in Figure 3a; the keys of Figures 10 and 13 (the conditions stood inside bars); Figure 12 as points (lines); Figure 11b as points (bars on a logarithmic axis); Tables 3 and 5. The text and the numbering are the same.
 
 ## What changed in the 2026-12-28 version
 
@@ -169,14 +171,16 @@ These points are stated in Appendix A and shown in Tables 9 and 10.
 
 ### 2027-01-01 版本改了什么
 
-这一版重做了表格的样式，并重画了大部分数据图。没有新增实验，所有数字不变。Figure 1 和 Figure 2 没有改。正文只动了图注、交叉引用里的编号，以及附录 D 里的一个词（"ten systems" 改为 "eleven systems"，因为 Figure 8 多了一行）。
+这一版重做了表格的样式，并重画了数据图。没有新增实验，所有数字不变。Figure 1 和 Figure 2 没有改。正文只动了图注、交叉引用里的编号，以及附录 D 里的一个词（"ten systems" 改为 "eleven systems"，因为 Figure 8 多了一行）。当天上传了两次，最后一条写第二次上传改了什么。
 
-- **表格。** 表头不再铺底色，也没有竖线；跨列的表头下面有一条短线。每个准确率的格子按数值上底色，区间用小号灰字。加粗的含义改了：现在是"参照行以上每一列最好的系统"，原来是"读入不超过 4K token 的系统里最好的"。所以 Table 1 里加粗的是名单过滤、recall 一列的完整 conversation 和 MemoryOS，以及 composition 一列的 Mem0@300。Table 7 的每一块有了名称；Table 9 的变化量在区间不含零时加粗。
-- **Figure 3。** (c) 占满整张图的高度，不再画"其他系统在同样上下文长度内的最好成绩"那条阶梯线和它与 State 的差距；另外六个 memory 系统画成灰点。
-- **Figure 4。** 原来把六个系统画成十个题型上的折线；现在是点图，一行一个题型，最后一行是全部题目，所以图例里不再带总准确率。
+- **表格。** 表头不再铺底色，也没有竖线；跨列的表头下面有一条短线。每个准确率的格子按数值上底色，区间用小号灰字。加粗的含义改了：现在是"参照行以上每一列最好的系统"，原来是"读入不超过 4K token 的系统里最好的"。所以 Table 1 里加粗的是名单过滤、recall 一列的完整 conversation 和 MemoryOS，以及 composition 一列的 Mem0@300。Table 7 的每一块有了名称；Table 9 的变化量在区间不含零时加粗。Table 3 每组题型单独占一行，表头写全；Table 5 把三个准确率排在一起，"unknown" 的比例单放，各行分成三块。
+- **数据图统一外观。** 面板是白底、细边框、浅色网格。柱子用同色系深一档的颜色描边，图例不加框，字体是 Figure 1 和 Figure 2 用的无衬线体。
+- **Figure 3。** (a) 里 Mem-Delta 的线改成蓝色，也就是另外两个面板里 RAG 的颜色，这样橙色只表示 Mem0。(c) 占满整张图的高度，不再画"其他系统在同样上下文长度内的最好成绩"那条阶梯线和它与 State 的差距；另外六个 memory 系统画成灰点。
+- **Figure 4。** 原来把六个系统画成十个题型上的折线；现在是两行分组柱状图，最后一个面板是全部题目；五个 baseline 用浅色，event-sourced memory 用深色。图例里不再带总准确率。
 - **Figure 5。** 柱子的颜色是系统所属的家族，图上方有图例。每一对里浅色的那根是第二种条件，两种条件的名称直接写在最后一对柱子里。柱子上方的变化量在区间不含零时加粗，原来是着色。
-- **附录 D。** Figure 7 按家族着色并带图例。Figure 8 合成一张矩阵：题型、敏感标记（原来是折线）和全部题目；系统有 11 个，(a) 新增"覆盖式状态"，(b) 新增 Observational Memory、Mem0@300 和完整 conversation。Figure 9a 分成四块。Figure 10 只留"报告顺序"的对照；原来它的 (c)（同一个世界的四种写法）单独成为新的 Figure 12。Figure 11 按家族着色。原来的 Figure 12 现在是 Figure 13，每根柱子上都标了数值，两个 backbone 的名称写在第一对柱子里。
+- **附录 D。** Figure 7 按家族着色并带图例。Figure 8 合成一张矩阵：题型、敏感标记（原来是折线）和全部题目；系统有 11 个，(a) 新增"覆盖式状态"，(b) 新增 Observational Memory、Mem0@300 和完整 conversation。Figure 9a 分成四块并说明了两种点的含义，9b 用了和 9a 一样的简称。Figure 10 只留"报告顺序"的对照，图例每种条件一行；原来它的 (c)（同一个世界的四种写法）单独成为新的 Figure 12，画成带区间的点，每个系统一个位置。Figure 11 按家族着色，各系统的成本画成点。原来的 Figure 12 现在是 Figure 13，图例每个 backbone 一行，(a) 和 (b) 的柱子上标了数值。
 - **编号。** 图的编号，2026-12-28 版 → 当前版：1–9 和 11 不变，10a 和 10b → 10，10c → 12，12 → 13。表的编号不变。全文现在有 10 张表和 13 张图，仍是 27 页。
+- **第二次上传。** 和 2027-01-01 第一次上传相比：数据图换成上面说的外观（第一次上传是浅色底、深色边框、深色描边的柱子、带框的图例和 Times 字体）；Figure 4 改成分组柱状图（原来是一行一个题型的点图）；Figure 3a 的蓝线；Figure 10 和 Figure 13 的图例（原来条件名写在柱子里）；Figure 12 改成点（原来是折线）；Figure 11b 改成点（原来是对数轴上的柱子）；Table 3 和 Table 5。正文和编号不变。
 
 ### 2026-12-28 版本改了什么
 
