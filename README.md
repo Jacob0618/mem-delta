@@ -3,20 +3,20 @@
 **Mem-Delta: Benchmarking Write-Time Memory in Long Conversations Where Retrieval Falls Short** (anonymous draft, ACL format)
 
 - [`mem-delta.pdf`](mem-delta.pdf) is the current version (2027-01-02; 27 pages, main text on pages 1–8).
-- [`mem-delta-warm.pdf`](mem-delta-warm.pdf) is the same version with the figures in a second set of hues; one of the two sets will be kept. [`compare_20270102/`](compare_20270102/) holds four images that set the two side by side.
+- [`compare_20270102/`](compare_20270102/) holds four images from the first upload of 2027-01-02, which offered the figures in two sets of hues.
 - [`human_eval/`](human_eval/) holds a human check of 120 sampled questions that is still to be done: instructions for reviewers, the items in six batches and the answer sheets. Gold answers are not in it.
-- Apart from that the repository holds the PDFs only. The generator, the datasets and the run files will be released with the paper.
+- Apart from that the repository holds the PDF only. The generator, the datasets and the run files will be released with the paper.
 
 English | [中文](#中文说明)
 
 ## What changed in the 2027-01-02 version
 
-This revision changes colours and the first column of two tables. No experiment was added and no number changed. The text, the page breaks, the sizes of the figures and the numbering are the same. The paper comes in two files that differ only in the hues of the figures.
+This revision changes colours and the first column of three tables. No experiment was added and no number changed. The text and the numbering are the same. The PDF was uploaded twice on that day; the last item says what the second upload changed.
 
-- **Tables.** The tint under an accuracy is blue; it was green. Bold still marks the best system above the reference rows. Tables 1 and 4 name the family of a system in a tinted first column, in bold at mid-height of its rows, and a thin rule without white space parts the families; the name used to stand in italics in the first row of its family. The event-sourced memory is named in bold. The last column of both tables has the head "Second" over "All".
-- **Figure 8.** The matrix wears the blue of the tables.
-- **Two sets of hues.** `mem-delta.pdf` keeps the hues of the last version: the event log and the state made from it in teal, write-time memory with generic prompts in plum, Observational Memory in ochre. In `mem-delta-warm.pdf` the event log and its state are crimson, and where both are lines the log is dashed with open marks. The generic prompts are bronze, Observational Memory is mint in Figures 3c and 4, every system of Figure 12 takes the hue of its family, and the correct answers of Figure 9b are blue. Figures 1 and 2 follow: the picture, the bubble and the bar of the event-sourced memory are crimson, those of the recursive summary bronze. Nothing else differs between the two files.
-- **Comparison images** in `compare_20270102/`, with titles in Chinese. `compare_table1.png`: Table 1 as it was, as it is, and three other ways of drawing it (white space between the families, vertical rules, the best cell on rose). `compare_hue_main_figures.png`: Figures 3, 5 and 4 in the two sets of hues. `compare_hue_fig2.png`: the lower half of Figure 2 in both. `page7_teal_vs_warm.png`: page 7 of the two files side by side.
+- **Tables.** The tint under an accuracy is blue; it was green. Bold still marks the best system above the reference rows. Tables 1 and 4 name the family of a system in a tinted first column, in bold at mid-height of its rows, and a thin rule without white space parts the families; the name used to stand in italics in the first row of its family. The event-sourced memory is named in bold. The last column of both tables has the head "Second" over "All". Table 3 names its three groups of question types in the same way, with the name turned on its side; each group used to take a row of its own.
+- **Hues of the figures.** The event log and the state made from it are crimson; they were teal. Where both are lines the log is dashed with open marks. Write-time memory with generic prompts is bronze and was plum, Observational Memory is mint in Figures 3c and 4 and was ochre, every system of Figure 12 takes the hue of its family, and the correct answers of Figure 9b are blue. Figures 1 and 2 follow: the picture, the bubble and the bar of the event-sourced memory are crimson, those of the recursive summary bronze. The matrix of Figure 8 wears the blue of the tables.
+- **Pages.** Table 3 is two lines of text shorter, so the text on pages 15 to 20 stands one or two lines higher, and Table 5 has a wider row pitch. The main text, the figures and pages 21 to 27 are where they were.
+- **Second upload.** The first upload of 2027-01-02 held the paper twice: `mem-delta.pdf` in the teal hues of the version before and `mem-delta-warm.pdf` in the crimson ones, which were kept. Compared with that second file, this upload redraws Table 3 as described above and widens the rows of Table 5; nothing else differs. The images in `compare_20270102/`, with titles in Chinese, date from the first upload. `compare_table1.png`: Table 1 as it was, as it is, and three other ways of drawing it (white space between the families, vertical rules, the best cell on rose). `compare_hue_main_figures.png`: Figures 3, 5 and 4 in the two sets of hues. `compare_hue_fig2.png`: the lower half of Figure 2 in both. `page7_teal_vs_warm.png`: page 7 of the two files side by side.
 
 ## What changed in the 2027-01-01 version
 
@@ -177,16 +177,16 @@ These points are stated in Appendix A and shown in Tables 9 and 10.
 
 ## 中文说明
 
-[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2027-01-02；27 页，正文在前 8 页）。[`mem-delta-warm.pdf`](mem-delta-warm.pdf) 是同一版本，图换了另一套颜色，两套里最后留一套；[`compare_20270102/`](compare_20270102/) 里有四张把两套并排放的对比图。[`human_eval/`](human_eval/) 里是一项还没有做的人工校验：给评审的说明、分成 6 批的 120 道题和答卷模板，不含标准答案。除此之外本仓库只放 PDF；生成器、数据集和运行结果会随论文一起公开。
+[`mem-delta.pdf`](mem-delta.pdf) 是当前版本（2027-01-02；27 页，正文在前 8 页）。[`compare_20270102/`](compare_20270102/) 里是 2027-01-02 第一次上传时的四张对比图，那次把图的两套颜色并排放出来供比较。[`human_eval/`](human_eval/) 里是一项还没有做的人工校验：给评审的说明、分成 6 批的 120 道题和答卷模板，不含标准答案。除此之外本仓库只放 PDF；生成器、数据集和运行结果会随论文一起公开。
 
 ### 2027-01-02 版本改了什么
 
-这一版只改了颜色和两张表的第一列。没有新增实验，所有数字不变；正文、分页、各图尺寸和编号都不变。论文有两个文件，只有图的颜色不同。
+这一版只改了颜色和三张表的第一列。没有新增实验，所有数字不变；正文和编号不变。当天上传了两次，最后一条写第二次上传改了什么。
 
-- **表格。** 准确率格子的底色从绿色改成蓝色。加粗的含义不变，仍是参照行以上每一列最好的系统。Table 1 和 Table 4 的第一列改成浅色色块，系统所属的家族名加粗、在本组各行的中间，家族之间只隔一条细线、不留白；原来家族名是斜体，只写在本组第一行。event-sourced memory 的名字加粗。两张表最后一列的表头是 "Second" 下面再写 "All"。
-- **Figure 8。** 矩阵换成和表格一样的蓝色。
-- **两套颜色。** `mem-delta.pdf` 沿用上一版的颜色：事件日志和由它得到的状态是青绿色，通用提示词的写入式 memory 是梅紫色，Observational Memory 是赭色。`mem-delta-warm.pdf` 里事件日志和状态是深红色，两者都是线的地方，日志用虚线加空心点；通用提示词一族是青铜金；Observational Memory 在 Figure 3c 和 Figure 4 里是薄荷色；Figure 12 里每个系统用所属家族的颜色；Figure 9b 的 "correct" 是蓝色。Figure 1 和 Figure 2 跟着改：event-sourced memory 的小图、气泡和得分条是深红色，递归摘要的是青铜金。两个文件除此之外完全相同。
-- **对比图**在 `compare_20270102/`。`compare_table1.png`：Table 1 原来的样子、现在的样子，以及另外三种画法（家族之间留白、竖线分栏、最好的一格标玫红）。`compare_hue_main_figures.png`：Figure 3、5、4 的两套颜色。`compare_hue_fig2.png`：Figure 2 下半部分的两套颜色。`page7_teal_vs_warm.png`：两个文件的第 7 页并排。
+- **表格。** 准确率格子的底色从绿色改成蓝色。加粗的含义不变，仍是参照行以上每一列最好的系统。Table 1 和 Table 4 的第一列改成浅色色块，系统所属的家族名加粗、在本组各行的中间，家族之间只隔一条细线、不留白；原来家族名是斜体，只写在本组第一行。event-sourced memory 的名字加粗。两张表最后一列的表头是 "Second" 下面再写 "All"。Table 3 的三组题型也这样画，组名横过来竖排；原来每组单独占一行。
+- **图的颜色。** 事件日志和由它得到的状态改成深红色，原来是青绿色；两者都是线的地方，日志用虚线加空心点。通用提示词的写入式 memory 是青铜金（原来梅紫），Observational Memory 在 Figure 3c 和 Figure 4 里是薄荷色（原来赭色），Figure 12 里每个系统用所属家族的颜色，Figure 9b 的 "correct" 是蓝色。Figure 1 和 Figure 2 跟着改：event-sourced memory 的小图、气泡和得分条是深红色，递归摘要的是青铜金。Figure 8 的矩阵换成和表格一样的蓝色。
+- **页面。** Table 3 矮了两行正文的高度，所以第 15 到 20 页的文字上移了一到两行，Table 5 的行距略放宽。正文部分、各图和第 21 到 27 页的位置不变。
+- **第二次上传。** 2027-01-02 第一次上传时论文放了两份：`mem-delta.pdf` 是上一版的青绿配色，`mem-delta-warm.pdf` 是深红配色，最后留的是深红这套。和那份深红的文件相比，这次上传只是按上面说的重画了 Table 3、放宽了 Table 5 的行距，别的都一样。`compare_20270102/` 里的图是第一次上传时的。`compare_table1.png`：Table 1 原来的样子、现在的样子，以及另外三种画法（家族之间留白、竖线分栏、最好的一格标玫红）。`compare_hue_main_figures.png`：Figure 3、5、4 的两套颜色。`compare_hue_fig2.png`：Figure 2 下半部分的两套颜色。`page7_teal_vs_warm.png`：两个文件的第 7 页并排。
 
 ### 2027-01-01 版本改了什么
 
